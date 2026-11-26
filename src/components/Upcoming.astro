@@ -1,9 +1,18 @@
 ---
 // Bande « nuit » : histoires pas encore sorties (celles en ligne sont dans Stories.astro) + abonnement.
 // ﷺ est réservé au Prophète Mohammed ; « عليه السلام » pour les autres Prophètes.
+// honor : 'as' (عليه السلام), 'saw' (ﷺ) ou absent pour les comptines.
 const prophets = [
-  { emoji: '❄️', name: 'Issa',      ar: 'عيسى', honor: 'as' },
-  { emoji: '✨', name: 'Mohammed',  ar: 'محمد', honor: 'saw' },
+  { emoji: '🐏', name: 'Ismaïl',            ar: 'إسماعيل', honor: 'as' },
+  { emoji: '🐪', name: 'Salih',             ar: 'صالح',    honor: 'as' },
+  { emoji: '🔤', name: "L'alphabet arabe (suite)", ar: 'الحروف العربية' },
+  { emoji: '💧', name: 'Les ablutions',     ar: 'الوضوء' },
+  { emoji: '🤲', name: 'Bismillah',         ar: 'بسم الله' },
+  { emoji: '🕌', name: 'Les 5 piliers',     ar: 'أركان الإسلام' },
+  { emoji: '🌙', name: 'Ramadan',           ar: 'رمضان' },
+  { emoji: '📅', name: 'Les 12 mois',       ar: 'الأشهر الهجرية' },
+  { emoji: '🪽', name: 'Les anges',         ar: 'الملائكة' },
+  { emoji: '✨', name: "Les beaux noms d'Allah", ar: 'أسماء الله الحسنى' },
 ];
 ---
 <section id="prochains">
@@ -12,14 +21,14 @@ const prophets = [
   <span class="deco-star" style="right:11%;top:26%" aria-hidden="true">✦</span>
   <span class="deco-star" style="right:25%;bottom:18%;font-size:14px" aria-hidden="true">✦</span>
   <div class="container" style="padding:0 1.5rem">
-    <h2 class="section-title" data-i18n="upcoming.title">Une nouvelle histoire chaque semaine ✨</h2>
-    <p class="section-desc" data-i18n="upcoming.desc">Bientôt sur la chaîne : la saga des Prophètes continue…</p>
+    <h2 class="section-title" data-i18n="upcoming.title">Une nouvelle vidéo chaque semaine ✨</h2>
+    <p class="section-desc" data-i18n="upcoming.desc">Bientôt sur la chaîne : de nouvelles histoires et comptines…</p>
   </div>
   <div class="ribbon-wrap">
     <div class="ribbon-track" id="ribbon">
       {[...prophets, ...prophets].map((p, i) => (
         <div class="ribbon-item" aria-hidden={i >= prophets.length ? 'true' : undefined}>
-          {p.emoji} <span class="prophet">{p.name} {p.honor === 'saw' ? <span class="honor">ﷺ</span> : <span class="honor-as">عليه السلام</span>}</span> <span class="ar">{p.ar}</span> <span class="badge" data-i18n="upcoming.badge">Bientôt</span>
+          {p.emoji} <span class="prophet">{p.name} {p.honor === 'saw' ? <span class="honor">ﷺ</span> : p.honor === 'as' ? <span class="honor-as">عليه السلام</span> : null}</span> <span class="ar">{p.ar}</span> <span class="badge" data-i18n="upcoming.badge">Bientôt</span>
         </div>
       ))}
     </div>

@@ -2,23 +2,40 @@
 import { onlyPublic } from '../lib/yt';
 // Les histoires des Prophètes publiées sur la chaîne YouTube (@NajomSaghira).
 // Pour ajouter un épisode : ajouter une ligne ici (fr = id de la vidéo française,
-// arId = id de la version arabe ; en = id de la version anglaise (chaîne Little Stars) ; chacun peut être absent).
+// arId = id de la version arabe ; en = id de la version anglaise ; chacun peut être absent).
+// Les vidéos qui ne sont plus publiques sont masquées automatiquement au build.
 const stories = [
-  { name: 'Soulayman', ar: 'سليمان', emoji: '🐜', hook: 'Une fourmi a arrêté une armée !',          fr: 'rFLnZKPyOJA', arId: 'NdnsC9pZxLs' },
-  { name: 'Moussa',    ar: 'موسى',   emoji: '🐊', hook: 'Racontée par Nilo le petit crocodile',     fr: 'oSS6knrQhO8', arId: '3JIiVSrPNDE', en: 'ZsklLkox8aY' },
+  { name: 'Mohammed ﷺ', ar: 'محمد', emoji: '🕷️', hook: 'Une araignée a caché le Prophète ﷺ !',    fr: 'LMZfHKtzss8', arId: 'IOq4wNbMKRE' },
+  { name: 'Îsâ',       ar: 'عيسى',   emoji: '👶', hook: 'Un bébé a parlé dans son berceau !',        fr: 'PBauWx_BvF4', arId: '1uZPWdXafqA' },
+  { name: 'Daoud',     ar: 'داوود',  emoji: '🐑', hook: 'Les montagnes chantaient avec lui !',       fr: 'mHY7RNCKioo', arId: 'AEg_eldsKbg' },
+  { name: 'Youssef',   ar: 'يوسف',   emoji: '🐺', hook: "Ce n'est pas le loup ! Racontée par Wael le petit loup", fr: '_1tlwdJro4E', arId: 'T1DcWRiptyw' },
+  { name: 'Soulayman', ar: 'سليمان', emoji: '🐜', hook: 'Une fourmi a arrêté une armée !',          fr: 'rFLnZKPyOJA', arId: 'vQ0Udd_A9lM' },
+  { name: 'Ibrahim',   ar: 'إبراهيم', emoji: '⭐', hook: "L'étoile, la lune, le soleil… Racontée par Salma la colombe", fr: null, arId: 'Fu5CZGbxz6Q', en: '7o0ILgTxPVY' },
+  { name: 'Younes',    ar: 'يونس',   emoji: '🐋', hook: 'Racontée par Léo le dauphin',              fr: null,          arId: 'iqWvQUCy2us' },
+  { name: 'Moussa',    ar: 'موسى',   emoji: '🐊', hook: 'Racontée par Nilo le petit crocodile',     fr: 'oSS6knrQhO8', arId: '3JIiVSrPNDE' },
   { name: 'Adam',      ar: 'آدم',    emoji: '🐍', hook: "Ce n'est pas le serpent ! Adam et Hawa",    fr: 'rE-x-ZA7ISo', arId: 'T3opGNWTQdA' },
+  { name: 'Nouh',      ar: 'نوح',    emoji: '🌊', hook: "Racontée par les animaux de l'arche",      fr: 'srv5M3jML2E', arId: '46U_jen4ej0' },
   { name: 'Ayoub',     ar: 'أيوب',   emoji: '🐦', hook: '« Tiens bon », chantait Sabra le petit oiseau',fr: 'L_IWY0sqdTo', arId: 'S4wlwZ55CvE' },
+  { name: 'Maryam',    ar: 'مريم',   emoji: '🌴', hook: 'Racontée par Qitta la petite chatte',      fr: null,          arId: 'OTlbSW735W8' },
+  { name: 'Lout',      ar: 'لوط',    emoji: '🌙', hook: 'Racontée par Hamouda le petit âne',         fr: 'XZhFNJjZviY', arId: '-m10-a8ogiU' },
   { name: 'Les Gens de la Caverne', ar: 'أهل الكهف', emoji: '🐶', hook: 'Ils ont dormi 309 ans !', fr: null,          arId: 'OvfA6ZMUn9E' },
-  { name: 'Nouh',      ar: 'نوح',    emoji: '🌊', hook: "Racontée par les animaux de l'arche",      fr: 'srv5M3jML2E', arId: '46U_jen4ej0', en: 'cFEaC7nVGpc' },
-  { name: 'Ibrahim',   ar: 'إبراهيم', emoji: '🕊️', hook: 'Racontée par Salma la colombe',           fr: 't19e3EJc5TI', arId: null, en: 'SK99j0tNYQc' },
-  { name: 'Maryam',    ar: 'مريم',   emoji: '🌴', hook: 'Racontée par Qitta la petite chatte',      fr: 'wDEyUEgT2X4', arId: 'OTlbSW735W8', en: 'RdWBUE813zc' },
-  { name: 'Younes',    ar: 'يونس',   emoji: '🐋', hook: 'Racontée par Léo le dauphin',              fr: 'uRQHHo8f_7A', arId: 'GwBxXO3lTGE', en: 'ov5nFKd3aIg' },
-  { name: 'Salih',     ar: 'صالح',   emoji: '🐪', hook: 'Racontée par Alwa la petite chamelle',     fr: '45K4DBB4ljE', arId: '6bPQSRzxwWU' },
-  { name: 'Youssef',   ar: 'يوسف',   emoji: '🐺', hook: "Ce n'est pas le loup ! Racontée par Wael le petit loup", fr: 'bYr9CRodEUU', arId: '_SGcPDlUqpM' },
-  { name: 'Lout',      ar: 'لوط',    emoji: '🌙', hook: 'Racontée par Hamouda le petit âne',         fr: 'XZhFNJjZviY', arId: null },
+  { name: 'Salih',     ar: 'صالح',   emoji: '🐪', hook: 'Racontée par Alwa la petite chamelle',     fr: null,          arId: null },
+];
+
+// Comptines (hors histoires des Prophètes) et longues compilations.
+const songs = [
+  { name: "L'alphabet arabe — Partie 1", ar: 'الحروف العربية ١', emoji: '🌸', hook: 'Alif, Ba, Ta… en chanson', id: 'C1pAb8Pjzyc' },
+  { name: "L'alphabet arabe — Partie 2", ar: 'الحروف العربية ٢', emoji: '🐢', hook: 'Dal, Dhal, Ra… en chanson', id: 'G-ikl_vCG1c' },
+  { name: 'La berceuse des étoiles',     ar: 'تهويدة النجوم',    emoji: '⭐', hook: "Une chanson douce pour s'endormir", id: '5MOTpzFg8_E' },
+];
+const compils = [
+  { name: 'Les histoires des Prophètes', emoji: '🌙', hook: '14 histoires en chanson — 40 minutes', id: 'gDUwz8w0kBM', lang: 'FR' },
+  { name: 'قصص الأنبياء للأطفال',        emoji: '🌙', hook: '١٤ قصة بالنشيد من آدم إلى محمد ﷺ',   id: 'CbG5JR5PcRE', lang: 'AR' },
 ];
 
 const live = (await onlyPublic(stories, ['fr', 'arId', 'en'])).filter((s) => s.fr || s.arId || s.en);
+const liveSongs = (await onlyPublic(songs, ['id'])).filter((s) => s.id);
+const liveCompils = (await onlyPublic(compils, ['id'])).filter((s) => s.id);
 
 const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const thumb = (id: string) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
@@ -63,7 +80,63 @@ const thumb = (id: string) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
   </div>
 </section>
 
+{(liveSongs.length > 0 || liveCompils.length > 0) && (
+<section id="comptines">
+  <div class="container">
+    {liveSongs.length > 0 && (
+      <>
+        <div class="section-header">
+          <div class="section-tag" data-i18n="songs.tag">Nos comptines</div>
+          <h2 class="section-title" data-i18n="songs.title">Apprendre et chanter <em>en douceur</em></h2>
+          <p class="section-desc" data-i18n="songs.desc">L'alphabet arabe, des berceuses… des chansons pour apprendre en s'amusant.</p>
+        </div>
+        <div class="stories-grid">
+          {liveSongs.map((s, i) => (
+            <article class={`story-card reveal reveal-delay-${(i % 4)}`}>
+              <a class="story-thumb" href={watch(s.id)} target="_blank" rel="noopener" aria-label={`Regarder ${s.name} sur YouTube`}>
+                <img src={thumb(s.id)} alt={`${s.name} — Petites Étoiles`} loading="lazy" width="480" height="360" />
+                <span class="story-play" aria-hidden="true">▶</span>
+              </a>
+              <div class="story-body">
+                <div class="story-name">{s.name} <span class="story-ar">{s.ar}</span></div>
+                <div class="story-hook">{s.emoji} {s.hook}</div>
+                <div class="story-links"><a class="story-btn" href={watch(s.id)} target="_blank" rel="noopener">▶ <span data-i18n="songs.watch">Regarder</span></a></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+
+    {liveCompils.length > 0 && (
+      <>
+        <h3 class="compil-title" data-i18n="compil.title">Toutes les histoires d'un coup 🎬</h3>
+        <div class="stories-grid compil-grid">
+          {liveCompils.map((s) => (
+            <article class="story-card reveal">
+              <a class="story-thumb" href={watch(s.id)} target="_blank" rel="noopener" aria-label={`Regarder la compilation ${s.lang} sur YouTube`}>
+                <img src={thumb(s.id)} alt={`${s.name} — compilation Petites Étoiles`} loading="lazy" width="480" height="360" />
+                <span class="story-play" aria-hidden="true">▶</span>
+                <span class="story-lang">{s.lang}</span>
+              </a>
+              <div class="story-body" dir={s.lang === 'AR' ? 'rtl' : undefined} lang={s.lang === 'AR' ? 'ar' : undefined}>
+                <div class="story-name">{s.name}</div>
+                <div class="story-hook">{s.emoji} {s.hook}</div>
+                <div class="story-links"><a class="story-btn" href={watch(s.id)} target="_blank" rel="noopener">▶ <span data-i18n="songs.watch">Regarder</span></a></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</section>
+)}
+
 <style>
+  #comptines { padding-top: 0; background: var(--sable-clair); }
+  .compil-title { font-family: var(--font-title); font-size: 1.6rem; font-weight: 600; color: var(--choco); text-align: center; margin: 3.5rem 0 1.6rem; }
+  .compil-grid { max-width: 900px; margin: 0 auto; }
   .stories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.6rem; }
   .story-card { background: #fff; border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: transform var(--transition), box-shadow var(--transition); }
   .story-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(86,60,41,0.18); }
