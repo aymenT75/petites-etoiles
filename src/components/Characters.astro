@@ -6,9 +6,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const channel = 'https://www.youtube.com/@NajomSaghira';
 // `as` : formule après le nom (AS = عليه السلام) ; vide pour Al-Kahf.
 const characters = [
-  { slug: 'leo',     name: 'Léo', nameAr: 'ليو',     prophet: 'Younes',    ar: 'يونس',          as: true, bg: '#cdebf2', videos: ['iqWvQUCy2us'] },
-  { slug: 'alwa',    name: 'Alwa', nameAr: 'علوة',    prophet: 'Salih',     ar: 'صالح',          as: true, bg: '#f2cc91', videos: ['45K4DBB4ljE', '6bPQSRzxwWU'] },
-  { slug: 'qitta',   name: 'Qitta', nameAr: 'قطة',   prophet: 'Maryam',    ar: 'مريم',          as: true, bg: '#f3d9c4', videos: ['OTlbSW735W8'] },
+  { slug: 'leo',     name: 'Léo', nameAr: 'ليو',     prophet: 'Younes',    ar: 'يونس',          as: true, bg: '#cdebf2', videos: ['bKFfWGNJ3og', 'iqWvQUCy2us', 'lmRyB_kubrA'] },
+  { slug: 'alwa',    name: 'Alwa', nameAr: 'علوة',    prophet: 'Salih',     ar: 'صالح',          as: true, bg: '#f2cc91', videos: ['ys3LOlb0RSk'] },
+  { slug: 'qitta',   name: 'Qitta', nameAr: 'قطة',   prophet: 'Maryam',    ar: 'مريم',          as: true, bg: '#f3d9c4', videos: ['oT2pfXeUwII', 'OTlbSW735W8'] },
   { slug: 'salma',   name: 'Salma', nameAr: 'سلمى',   prophet: 'Ibrahim',   ar: 'إبراهيم',       as: true, bg: '#dbe7f3', videos: ['Fu5CZGbxz6Q', '7o0ILgTxPVY'] },
   { slug: 'sabra',   name: 'Sabra', nameAr: 'صبرة',   prophet: 'Ayoub',     ar: 'أيوب',          as: true, bg: '#f8dcd6', videos: ['L_IWY0sqdTo', 'S4wlwZ55CvE'] },
   { slug: 'nilo',    name: 'Nilo', nameAr: 'نيلو',    prophet: 'Moussa',    ar: 'موسى',          as: true, bg: '#d6ead0', videos: ['oSS6knrQhO8', '3JIiVSrPNDE'] },
@@ -17,7 +17,7 @@ const characters = [
   { slug: 'arnoub',  name: 'Arnoub', nameAr: 'أرنوب',  prophet: 'Adam',      ar: 'آدم',           as: true, bg: '#eee4d6', videos: ['T3opGNWTQdA', 'rE-x-ZA7ISo'] },
   { slug: 'amira',   name: 'Amira', nameAr: 'أميرة',   prophet: 'Soulayman', ar: 'سليمان',        as: true, bg: '#f6d6cc', videos: ['rFLnZKPyOJA', 'vQ0Udd_A9lM'] },
   { slug: 'wael',    name: 'Wael', nameAr: 'وائل',    prophet: 'Youssef',   ar: 'يوسف',          as: true, bg: '#c9d3e3', videos: ['_1tlwdJro4E', 'T1DcWRiptyw'] },
-  { slug: 'hamouda', name: 'Hamouda', nameAr: 'حمودة', prophet: 'Lout',      ar: 'لوط',           as: true, bg: '#efe0c6', videos: ['XZhFNJjZviY', '-m10-a8ogiU'] },
+  { slug: 'hamouda', name: 'Hamouda', nameAr: 'حمودة', prophet: 'Lout',      ar: 'لوط',           as: true, bg: '#efe0c6', videos: ['-m10-a8ogiU'] },
 ];
 // Les épisodes en ligne d'abord, les « Bientôt » à la fin.
 const firstPublic = async (ids: string[]) => { for (const id of ids) if (await isPublic(id)) return id; return null; };
