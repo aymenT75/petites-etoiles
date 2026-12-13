@@ -1,0 +1,47 @@
+---
+import { isPublic } from '../lib/yt';
+import { stories, songs, compils } from '../data/videos';
+// Bande de miniatures qui défilent en continu (toutes les vidéos publiques, sur deux rangées en sens inverse).
+const ids = [
+  ...stories.flatMap((s) => [s.fr, s.arId]),
+  ...songs.map((s) => s.id),
+  ...compils.map((s) => s.id),
+].filter(Boolean) as string[];
+const pub = (await Promise.all(ids.map(async (id) => ((await isPublic(id)) ? id : null)))).filter(Boolean) as string[];
+const half = Math.ceil(pub.length / 2);
+const rows = [pub.slice(0, half), pub.slice(half)];
+---
+{pub.length > 0 && (
+<section id="defile" aria-label="Toutes nos vidéos">
+  <h2 class="section-title defile-title" data-i18n="marquee.title">Des dizaines de vidéos, <em>sans publicité</em></h2>
+  {rows.map((row, r) => (
+    <div class={`defile-row ${r ? 'defile-row--rev' : ''}`}>
+      <div class="defile-track">
+        {[...row, ...row].map((id, i) => (
+          <a class="defile-item" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener" tabindex={i >= row.length ? -1 : undefined} aria-hidden={i >= row.length ? 'true' : undefined}>
+            <img src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`} alt="" loading="lazy" width="320" height="180" />
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
+  <a class="btn-primary defile-cta" href="https://www.youtube.com/@NajomSaghira" target="_blank" rel="noopener" data-i18n="marquee.cta">▶ Tout voir sur YouTube</a>
+</section>
+)}
+
+<style>
+  #defile { overflow: hidden; text-align: center; padding: 4.5rem 0; }
+  .defile-title { color: #fff; margin: 0 1.5rem 2.2rem; }
+  .defile-row { overflow: hidden; padding: 10px 0; transform: rotate(-2deg); }
+  .defile-row--rev { transform: rotate(-2deg) translateX(-60px); }
+  .defile-track { display: flex; gap: 18px; width: max-content; animation: defile 70s linear infinite; }
+  .defile-row--rev .defile-track { animation-direction: reverse; animation-duration: 85s; }
+  .defile-row:hover .defile-track { animation-play-state: paused; }
+  .defile-item { flex: 0 0 auto; width: 260px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,0.1); box-shadow: 0 8px 18px rgba(0,0,0,0.25); transition: transform 0.25s ease; }
+  .defile-item:hover { transform: scale(1.06) rotate(1deg); }
+  .defile-item img { width: 100%; height: 100%; object-fit: cover; }
+  .defile-cta { margin-top: 2.4rem; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .defile-track { animation: none; } .defile-row { overflow-x: auto; } }
+  @media (max-width: 640px) { .defile-item { width: 190px; border-radius: 14px; } }
+</style>

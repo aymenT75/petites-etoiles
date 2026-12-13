@@ -1,0 +1,43 @@
+---
+// Grandes tuiles d'entrée (« Qu'est-ce qu'on regarde ? ») : chaque tuile mène à une partie de la page.
+const tiles = [
+  { href: '#musique',   emoji: '🌙', key: 'explore.stories', title: 'Les histoires', sub: 'des Prophètes en chanson', keySub: 'explore.stories.sub', c: 'var(--tuile-1)' },
+  { href: '#comptines', emoji: '🎵', key: 'explore.songs',   title: 'Les comptines', sub: 'Alphabet, Bismillah, 5 piliers…', keySub: 'explore.songs.sub', c: 'var(--tuile-2)' },
+  { href: '#longues',   emoji: '🎬', key: 'explore.long',    title: 'Les longues vidéos', sub: 'Pour les trajets et le soir', keySub: 'explore.long.sub', c: 'var(--tuile-3)' },
+  { href: '#pack',      emoji: '🎁', key: 'explore.pack',    title: 'Le pack gratuit', sub: 'Pour les écoles et les mosquées', keySub: 'explore.pack.sub', c: 'var(--tuile-4)' },
+];
+---
+<section id="explorer">
+  <div class="container">
+    <h2 class="section-title explore-title" data-i18n="explore.title">Qu'est-ce qu'on regarde <em>aujourd'hui</em> ?</h2>
+    <div class="explore-grid">
+      {tiles.map((t, i) => (
+        <a class="explore-tile" href={t.href} style={`--c:${t.c}`}>
+          <span class="explore-icon" aria-hidden="true">{t.emoji}</span>
+          <b data-i18n={t.key}>{t.title}</b>
+          <small data-i18n={t.keySub}>{t.sub}</small>
+          <span class="explore-go" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #explorer { padding-top: 2.5rem; padding-bottom: 3rem; }
+  .explore-title { text-align: center; margin-bottom: 2rem; }
+  .explore-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; max-width: 1100px; margin: 0 auto; }
+  .explore-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; padding: 1.6rem 1.5rem 1.7rem; min-height: 210px; border-radius: 34px; color: #fff; background: var(--c); overflow: hidden; transition: transform 0.25s cubic-bezier(.34,1.56,.64,1); }
+  .explore-tile:nth-child(odd) { transform: rotate(-1.5deg); }
+  .explore-tile:nth-child(even) { transform: rotate(1.2deg); }
+  .explore-tile:hover { transform: rotate(0) translateY(-8px) scale(1.02); }
+  .explore-tile:hover .explore-icon { animation: wiggle 0.6s ease; }
+  .explore-icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.92); font-size: 2.3rem; margin-bottom: 0.7rem; box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
+  .explore-tile b { font-family: var(--font-title); font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+  .explore-tile small { font-size: 0.95rem; font-weight: 700; opacity: 0.92; line-height: 1.35; }
+  .explore-go { position: absolute; right: 18px; bottom: 16px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.25); display: grid; place-items: center; font-weight: 800; }
+  :global(html[data-lang="ar"]) .explore-go { right: auto; left: 18px; transform: scaleX(-1); }
+  @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
+  @media (max-width: 960px) { .explore-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .explore-tile { min-height: 180px; padding: 1.2rem; } .explore-tile b { font-size: 1.2rem; } .explore-icon { width: 58px; height: 58px; font-size: 1.8rem; } }
+</style>

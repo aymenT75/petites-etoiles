@@ -1,0 +1,256 @@
+/* ===================== HABILLAGE « FEUTRINE » (actif sur tout le site : html[data-habillage="feutre"][data-palette="lavande"] dans Layout.astro) =====================
+   Textures de laine feutrée, coutures en pointillés, pièces de tissu cousues, ciel de nuit en feutrine
+   (fond tiré de la vidéo « Les 12 mois de l'Islam »). */
+html[data-habillage="feutre"] {
+  --felt-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  --felt-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --laine-creme: #f3e6cf;
+  --laine-sable: #ecd3a8;
+  --laine-mousse: #9cbf7e;
+  --laine-mousse-fonce: #6f9655;
+  --laine-nuit: #22355c;
+  --laine-nuit-2: #1a2848;
+  --laine-tomate: #d9633f;
+  --laine-moutarde: #e6b043;
+  --laine-ciel: #7fb6d6;
+  --laine-ciel-2: #4f9fc2;
+  --tuile-1: #d9633f; --tuile-2: #c98a1e; --tuile-3: #5d8f45; --tuile-4: #3f86a8;
+  --fil: rgba(255,250,240,0.85);
+  --fil-brun: rgba(94,68,49,0.55);
+  --piece: #fffaf1;
+  --texte-mission: #2f3b1f;
+  --ciel-teinte: none;
+  --radius-lg: 30px;
+  --font-title: 'Fredoka', 'Amiri', 'Nunito', sans-serif;
+
+  & body {
+    background-color: var(--laine-creme);
+    background-image: var(--felt-noise), var(--felt-mottle);
+  }
+
+  /* — Une pièce de feutrine cousue — */
+  & .story-card, & .char, & .pillar, & .channel-card, & .contact-form-wrap, & .hero-card {
+    background-color: var(--piece);
+    background-image: var(--felt-noise);
+    border: none;
+    border-radius: 26px;
+    outline: 2.5px dashed var(--fil-brun);
+    outline-offset: -9px;
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--piece), #8a6a40 18%), 0 6px 0 color-mix(in srgb, var(--piece), #8a6a40 30%), 0 16px 26px rgba(86,60,41,0.16);
+  }
+  & .story-card:nth-child(4n+1) { transform: rotate(-0.8deg); }
+  & .story-card:nth-child(4n+3) { transform: rotate(0.7deg); }
+  & .story-card:hover, & .char:hover { transform: rotate(0deg) translateY(-6px); }
+
+  & .story-card .story-thumb {
+    margin: 12px 12px 0; border-radius: 18px;
+    outline: 2px dashed var(--fil); outline-offset: -7px;
+  }
+  & .story-body { padding: 0.9rem 1.4rem 1.5rem; }
+  & .story-lang {
+    background: var(--laine-moutarde); color: var(--choco);
+    outline: 1.5px dashed rgba(55,37,24,.45); outline-offset: -4px; padding: 4px 12px;
+  }
+  & .story-play, & .char-play, & .hero-card-play {
+    background: var(--laine-tomate) var(--felt-noise); color: #fff;
+    outline: 2px dashed rgba(255,255,255,.8); outline-offset: -6px;
+  }
+
+  /* — Boutons : écussons en feutrine — */
+  & .btn-primary {
+    background: var(--laine-tomate) var(--felt-noise);
+    color: #fff; position: relative;
+    outline: 2px dashed rgba(255,255,255,.85); outline-offset: -6px;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--laine-tomate), #000 22%), 0 10px 18px color-mix(in srgb, var(--laine-tomate), transparent 65%);
+  }
+  & .btn-primary:hover { background-color: color-mix(in srgb, var(--laine-tomate), #000 8%); transform: translateY(-2px); }
+
+  /* — Étiquette de section cousue — */
+  & .section-tag {
+    background: var(--laine-mousse) var(--felt-noise); color: #fff;
+    padding: 6px 16px; border-radius: 10px;
+    outline: 1.5px dashed rgba(255,255,255,.85); outline-offset: -4px;
+    transform: rotate(-2deg);
+  }
+  & .section-title em { color: var(--laine-tomate); }
+
+  /* — Haut de page : ciel de nuit en feutrine — */
+  & #hero {
+    background: var(--ciel-teinte),
+                linear-gradient(90deg, color-mix(in srgb, var(--laine-nuit-2), transparent 12%) 0%, color-mix(in srgb, var(--laine-nuit-2), transparent 45%) 45%, transparent 75%),
+                url('/feutre-nuit.webp') center 70% / cover no-repeat;
+  }
+  & #hero::after {
+    background: var(--laine-creme) var(--felt-noise);
+    height: 60px;
+    clip-path: none;
+    -webkit-mask: radial-gradient(30px 30px at 30px 0, #0000 98%, #000) -30px 0 / 60px 100%;
+            mask: radial-gradient(30px 30px at 30px 0, #0000 98%, #000) -30px 0 / 60px 100%;
+  }
+  & .hero-title { color: #fff8ea; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+  & .hero-title em { color: var(--laine-moutarde); }
+  & .hero-sub, & .hero-trust { color: #e9e2d2; }
+  & .hero-trust li::before { color: var(--laine-moutarde); }
+  & .hero-card { transform: rotate(2deg); padding: 14px; }
+  & .hero-card:hover { transform: rotate(0.5deg) translateY(-4px); }
+  & .hero-card-thumb { outline: 2px dashed var(--fil); outline-offset: -7px; }
+  & .hero-card-cap { color: var(--laine-tomate); }
+  & .hero-card-cap i { border-color: var(--laine-tomate); }
+
+  /* — Personnages — */
+  & .char { padding: 14px 14px 18px; }
+  & .char-scene { border-radius: 50%; outline: 2px dashed var(--fil); outline-offset: -7px; }
+
+  /* — Sections : grands panneaux de feutrine aux bords festonnés — */
+  & #musique, & #comptines {
+    background-color: var(--laine-sable);
+    background-image: var(--felt-noise), var(--felt-mottle);
+  }
+  & #musique { border-radius: 0; position: relative; }
+  & #musique::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -24px; height: 26px;
+    background: var(--laine-sable) var(--felt-noise);
+    -webkit-mask: radial-gradient(24px 24px at 24px 100%, #000 98%, #0000) -24px 0 / 48px 100%;
+            mask: radial-gradient(24px 24px at 24px 100%, #000 98%, #0000) -24px 0 / 48px 100%;
+  }
+  & .compil-title { color: var(--laine-nuit); }
+
+  & #prochains {
+    background-color: var(--laine-nuit);
+    background-image: var(--felt-noise), var(--felt-mottle);
+  }
+  & #prochains .ribbon-item {
+    background: rgba(255,255,255,.08) var(--felt-noise);
+    outline: 1.5px dashed rgba(255,255,255,.5); outline-offset: -5px;
+  }
+  & #prochains .btn-primary { background-color: var(--laine-moutarde); color: var(--choco); box-shadow: 0 4px 0 color-mix(in srgb, var(--laine-moutarde), #000 22%); outline-color: rgba(55,37,24,.5); }
+
+  & #apropos {
+    background-color: var(--laine-mousse);
+    background-image: var(--felt-noise), var(--felt-mottle);
+  }
+  & #apropos .section-title, & #apropos .about-lead { color: var(--texte-mission); }
+  & #apropos .about-body, & #apropos .about-text { color: var(--texte-mission); opacity: .9; }
+  & #apropos .section-title em { color: var(--accent-mission, var(--laine-tomate)); }
+  & #apropos .section-tag { background-color: var(--laine-tomate); }
+  & .about-moon {
+    background: var(--laine-nuit) var(--felt-noise);
+    outline: 3px dashed rgba(255,255,255,.55); outline-offset: -16px;
+  }
+
+  & footer {
+    background-color: var(--laine-nuit-2);
+    background-image: var(--felt-noise), var(--felt-mottle);
+  }
+
+  & #contact { background-color: var(--laine-creme); background-image: var(--felt-noise), var(--felt-mottle); }
+  & .contact-form-wrap { padding: 1.6rem; }
+  & .contact-form { background: none; box-shadow: none; }
+  & .channel-card { padding: 1rem 1.3rem; }
+  & .channel-icon { background: var(--laine-moutarde) var(--felt-noise); border-radius: 50%; }
+  & .submit-btn, & .form-submit {
+    background: var(--laine-tomate) var(--felt-noise); color: #fff;
+    outline: 2px dashed rgba(255,255,255,.85); outline-offset: -6px;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--laine-tomate), #000 22%);
+  }
+  & .story-btn { color: var(--laine-nuit); }
+  & .story-btn--ar, & .story-btn--en { color: var(--laine-tomate); }
+
+  /* — Barre de navigation : bande de tissu — */
+  & nav {
+    background: rgba(243,230,207,.94) var(--felt-noise);
+    border-bottom: 2px dashed var(--fil-brun);
+  }
+}
+
+/* ===================== PALETTES (&palette=…) ===================== */
+html[data-habillage="feutre"][data-palette="pastel"] {
+  --laine-creme: #f7ece6; --laine-sable: #f4d6d3; --laine-mousse: #a9d3c0; --texte-mission: #234536;
+  --laine-nuit: #6f6aa8; --laine-nuit-2: #57528c; --laine-tomate: #e8879a; --laine-moutarde: #f3cf7a; --piece: #fffaf7;
+  --ciel-teinte: linear-gradient(0deg, rgba(160,140,210,.35), rgba(160,140,210,.35));
+}
+html[data-habillage="feutre"][data-palette="automne"] {
+  --laine-creme: #f1e2c8; --laine-sable: #e7c08a; --laine-mousse: #3f6b4e; --texte-mission: #f6ecd8; --accent-mission: #f0b54a;
+  --laine-nuit: #5a2f23; --laine-nuit-2: #45231a; --laine-tomate: #c25a2c; --laine-moutarde: #e3a63a; --piece: #fdf6ea;
+  --ciel-teinte: linear-gradient(0deg, rgba(150,70,30,.30), rgba(150,70,30,.30));
+}
+html[data-habillage="feutre"][data-palette="ocean"] {
+  --laine-creme: #eef3ef; --laine-sable: #cfe6e4; --laine-mousse: #f0c9a0; --texte-mission: #3b2a1a;
+  --laine-nuit: #155e6e; --laine-nuit-2: #0f4754; --laine-tomate: #ec7a5f; --laine-moutarde: #f5cf73; --piece: #fbfefd;
+  --ciel-teinte: linear-gradient(0deg, rgba(20,110,130,.35), rgba(20,110,130,.35));
+}
+html[data-habillage="feutre"][data-palette="lavande"] {
+  --laine-creme: #f2ebf3; --laine-sable: #e2d3ea; --laine-mousse: #f2b58c; --texte-mission: #3e2a3a;
+  --laine-nuit: #4b2f6b; --laine-nuit-2: #3a2255; --laine-tomate: #b45aa0; --laine-moutarde: #f2c26b; --piece: #fdfaff;
+  --tuile-1: #8a5cc4; --tuile-2: #d0659f; --tuile-3: #2f9aa0; --tuile-4: #e0794c;
+  --ciel-teinte: linear-gradient(0deg, rgba(120,60,170,.35), rgba(120,60,170,.35));
+}
+
+/* ===================== MODERNISATION (refonte lavande) ===================== */
+html[data-habillage="feutre"] {
+  /* Menu flottant en pilule */
+  & nav {
+    top: 14px; left: 50%; right: auto; transform: translateX(-50%);
+    width: min(1180px, calc(100% - 28px)); height: 66px; border-radius: 999px;
+    border-bottom: none; outline: 2px dashed var(--fil-brun); outline-offset: -7px;
+    box-shadow: 0 10px 30px rgba(40,20,60,.18);
+  }
+  & .nav-links a { border-radius: 999px; padding: 0.45rem 1rem; }
+  & .nav-links a:hover { background: color-mix(in srgb, var(--laine-tomate), transparent 85%); }
+  & #hero { padding-top: 140px; }
+
+  /* Pastilles de confiance */
+  & .hero-trust { gap: 0.6rem; }
+  & .hero-trust li {
+    background: rgba(255,255,255,.14); border-radius: 999px; padding: 0.35rem 0.9rem;
+    outline: 1.5px dashed rgba(255,255,255,.4); outline-offset: -4px; color: #fff;
+  }
+  & .hero-title { font-size: clamp(2.6rem, 5.4vw, 4.6rem); }
+  & .btn-primary { font-size: 1.2rem; padding: 1rem 2.1rem; }
+
+  /* Tuiles d'entrée en feutrine */
+  & .explore-tile {
+    background: var(--c) var(--felt-noise);
+    outline: 2.5px dashed rgba(255,255,255,.75); outline-offset: -10px;
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--c), #000 22%), 0 18px 30px rgba(40,20,60,.18);
+  }
+  & .explore-icon { background: #fffaff var(--felt-noise); }
+
+  /* Bande de miniatures qui défilent */
+  & #defile {
+    background-color: var(--laine-nuit);
+    background-image: var(--felt-noise), var(--felt-mottle);
+  }
+  & .defile-title em { color: var(--laine-moutarde); }
+  & .defile-item { outline: 2px dashed rgba(255,255,255,.7); outline-offset: -7px; }
+
+  /* Carrousel des histoires */
+  & #musique .section-header { margin-bottom: 1rem; }
+  & .carousel-nav { display: flex; justify-content: flex-end; gap: 0.6rem; max-width: 1180px; margin: 0 auto 0.8rem; }
+  & .carousel-btn {
+    width: 52px; height: 52px; border-radius: 50%; font-size: 1.9rem; line-height: 1; font-weight: 700;
+    background: var(--laine-tomate) var(--felt-noise); color: #fff;
+    outline: 2px dashed rgba(255,255,255,.8); outline-offset: -6px;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--laine-tomate), #000 22%);
+    transition: transform .2s ease;
+  }
+  & .carousel-btn:hover { transform: translateY(-2px) scale(1.05); }
+  & .stories-track {
+    display: grid; grid-auto-flow: column; grid-template-columns: none;
+    grid-auto-columns: minmax(270px, 300px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.5rem;
+    padding: 14px 1.5rem 26px; margin: 0 -1.5rem;
+    scrollbar-width: thin; scrollbar-color: var(--laine-tomate) transparent;
+  }
+  & .stories-track > .story-card { scroll-snap-align: start; }
+  & .stories-track .story-card:nth-child(n) { transform: none; }
+  & .stories-track .story-card:hover { transform: translateY(-6px); }
+
+  /* Titres plus grands et plus ronds */
+  & .section-title { font-size: clamp(2.1rem, 4vw, 3.1rem); }
+}
+@media (max-width: 760px) {
+  html[data-habillage="feutre"] nav { height: 60px; top: 10px; }
+  html[data-habillage="feutre"] .carousel-nav { display: none; }
+}
+html[data-habillage="feutre"] #comptines .stories-grid:not(.compil-grid) { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
