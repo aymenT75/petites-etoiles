@@ -318,3 +318,19 @@ function setLang(lang) {
   });
 }
 window.setLang = setLang;
+
+
+/* Matelassé continu : chaque section cale sa texture sur la position réelle de la page (512 px de période) */
+(function alignQuilt() {
+  if (document.documentElement.dataset.habillage !== 'feutre') return;
+  var SEL = '#musique, #comptines, #contact, #apropos, #prochains, footer';
+  function align() {
+    document.querySelectorAll(SEL).forEach(function (el) {
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      el.style.backgroundPosition = '0 ' + (-(top % 512)) + 'px, 0 0';
+    });
+  }
+  align();
+  window.addEventListener('resize', align);
+  window.addEventListener('load', align);
+})();
