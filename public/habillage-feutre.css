@@ -254,3 +254,23 @@ html[data-habillage="feutre"] {
   html[data-habillage="feutre"] .carousel-nav { display: none; }
 }
 html[data-habillage="feutre"] #comptines .stories-grid:not(.compil-grid) { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
+
+/* — Matelassé (v6) : vrai relief calculé (public/matelasse-relief.png), en mélange « lumière douce » sur la couleur de chaque section — */
+html[data-habillage="feutre"] {
+  --matelasse: url('/matelasse-relief.png');
+  & #musique, & #comptines, & #contact {
+    background-image: var(--matelasse), var(--felt-noise);
+    background-size: 512px 512px, auto;
+    background-blend-mode: soft-light, normal;
+  }
+  & #apropos, & #prochains, & footer {
+    background-image: var(--matelasse), var(--felt-noise);
+    background-size: 512px 512px, auto;
+    background-blend-mode: soft-light, normal;
+  }
+  & .story-card, & .channel-card, & .pillar, & .hero-card {
+    background-image: var(--felt-noise);
+    box-shadow: inset 8px 10px 14px rgba(255,255,255,.55), inset -10px -13px 18px rgba(40,15,60,.3),
+                0 4px 0 rgba(40,15,60,.2), 0 12px 20px rgba(40,15,60,.25);
+  }
+}
