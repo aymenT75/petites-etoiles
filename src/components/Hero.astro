@@ -3,7 +3,8 @@ import { isPublic } from '../lib/yt';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Histoire mise en avant dans la carte vidéo du haut de page.
 const candidates = [
-  { id: 'bKFfWGNJ3og', mascot: 'leo',  mascotAlt: 'Léo le dauphin',        key: 'hero.card',        label: 'Younes et le grand poisson' },
+  { id: '_Qvu0Ez36TU', mascot: 'salam', mascotAlt: 'Salam',                  key: 'hero.card',        label: 'Les 5 piliers de l\'Islam' },
+  { id: 'bKFfWGNJ3og', mascot: 'leo',  mascotAlt: 'Léo le dauphin',        key: 'hero.card.younes', label: 'Younes et le grand poisson' },
   { id: 'oSS6knrQhO8', mascot: 'nilo', mascotAlt: 'Nilo le petit crocodile', key: 'hero.card.moussa', label: 'Moussa et le crocodile Nilo' },
   { id: 'srv5M3jML2E', mascot: 'salam', mascotAlt: 'Salam',                  key: 'hero.card.nouh',   label: 'Nouh et le grand bateau' },
 ];
@@ -13,7 +14,7 @@ for (const c of candidates) { if (await isPublic(c.id)) { featured = c; break; }
 <section id="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1 class="hero-title" data-i18n="hero.title">Les histoires des Prophètes, <em>racontées par les animaux.</em></h1>
+      <h1 class="hero-title" data-i18n="hero.title">Les comptines pour enfants, <em>racontées par les animaux.</em></h1>
       <p class="hero-sub" data-i18n="hero.sub">Une chanson, un petit animal qui l'a vécue, et une belle histoire du Coran. Une nouvelle chaque semaine, pour les 4 à 7 ans.</p>
       <div class="hero-ctas">
         <a href="#musique" class="btn-primary" data-i18n="hero.cta1">▶ Regarder les histoires</a>
