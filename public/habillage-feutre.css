@@ -261,11 +261,13 @@ html[data-habillage="feutre"] {
   & #musique, & #comptines, & #contact {
     background-image: var(--matelasse), var(--felt-noise);
     background-size: 512px 512px, auto;
+    background-attachment: fixed, scroll;
     background-blend-mode: soft-light, normal;
   }
   & #apropos, & #prochains, & footer {
     background-image: var(--matelasse), var(--felt-noise);
     background-size: 512px 512px, auto;
+    background-attachment: fixed, scroll;
     background-blend-mode: soft-light, normal;
   }
   & .story-card, & .channel-card, & .pillar, & .hero-card {
